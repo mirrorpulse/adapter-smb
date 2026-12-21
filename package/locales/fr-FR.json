@@ -1,0 +1,10 @@
+{
+  "adapter.title": "Partage réseau SMB",
+  "adapter.description": "Synchronisez les fichiers d’un partage réseau Windows ou compatible.",
+  "adapter.setup": "Partage réseau",
+  "adapter.instructions": "Saisissez le chemin UNC du dossier. Laissez les identifiants vides pour utiliser le compte Windows actuel.",
+  "field.networkPath": "Chemin du dossier réseau",
+  "field.username": "Nom d’utilisateur",
+  "field.domain": "Domaine Windows",
+  "field.password": "Mot de passe"
+}

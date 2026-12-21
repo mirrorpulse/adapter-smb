@@ -1,0 +1,10 @@
+{
+  "adapter.title": "Recurso compartido SMB",
+  "adapter.description": "Sincroniza archivos de un recurso compartido de Windows o compatible.",
+  "adapter.setup": "Recurso compartido",
+  "adapter.instructions": "Introduce la ruta UNC de la carpeta. Deja las credenciales en blanco para usar la cuenta actual de Windows.",
+  "field.networkPath": "Ruta de la carpeta de red",
+  "field.username": "Nombre de usuario",
+  "field.domain": "Dominio de Windows",
+  "field.password": "Contraseña"
+}

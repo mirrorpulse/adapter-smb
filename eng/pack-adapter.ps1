@@ -47,7 +47,12 @@ foreach ($runtime in @('win-x64', 'win-arm64')) {
         Copy-Item -LiteralPath (Join-Path $runtimePacks[0] $notice) -Destination (Join-Path $licenses "dotnet-$runtime-$($framework[0].version)-$notice")
     }
 }
-foreach ($relative in @($manifest.presentation.logoPath, $manifest.presentation.formPath, $manifest.localeMetadata.'en-US'.resourcePath)) {
+$localeResources = @(foreach ($locale in $manifest.locales) {
+    $resource = $manifest.localeMetadata.PSObject.Properties[$locale].Value.resourcePath
+    if ([string]::IsNullOrWhiteSpace($resource)) { throw "Missing locale resource path for $locale." }
+    [string]$resource
+})
+foreach ($relative in (@($manifest.presentation.logoPath, $manifest.presentation.formPath) + $localeResources)) {
     Assert-AdapterPackagePath $relative
     $destination = Join-Path $packageRoot $relative
     New-Item -ItemType Directory -Path (Split-Path $destination) -Force | Out-Null
