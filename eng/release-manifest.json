@@ -33,12 +33,37 @@
     "rangeRead": true
   },
   "locales": [
-    "en-US"
+    "en-US",
+    "zh-CN",
+    "ar-SA",
+    "fr-FR",
+    "ru-RU",
+    "es-ES"
   ],
   "localeMetadata": {
     "en-US": {
       "displayName": "SMB",
       "resourcePath": "locales/en-US.json"
+    },
+    "zh-CN": {
+      "displayName": "SMB",
+      "resourcePath": "locales/zh-CN.json"
+    },
+    "ar-SA": {
+      "displayName": "SMB",
+      "resourcePath": "locales/ar-SA.json"
+    },
+    "fr-FR": {
+      "displayName": "SMB",
+      "resourcePath": "locales/fr-FR.json"
+    },
+    "ru-RU": {
+      "displayName": "SMB",
+      "resourcePath": "locales/ru-RU.json"
+    },
+    "es-ES": {
+      "displayName": "SMB",
+      "resourcePath": "locales/es-ES.json"
     }
   },
   "minimumMirrorPulseVersion": "1.0.0",

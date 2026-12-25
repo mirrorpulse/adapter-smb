@@ -1,0 +1,10 @@
+{
+  "adapter.title": "SMB 网络共享",
+  "adapter.description": "同步 Windows 或兼容网络共享中的文件。",
+  "adapter.setup": "网络共享",
+  "adapter.instructions": "输入 UNC 文件夹路径。将凭据留空以使用当前 Windows 账户。",
+  "field.networkPath": "网络文件夹路径",
+  "field.username": "用户名",
+  "field.domain": "Windows 域",
+  "field.password": "密码"
+}

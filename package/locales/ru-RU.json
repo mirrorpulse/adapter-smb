@@ -1,0 +1,10 @@
+{
+  "adapter.title": "Сетевая папка SMB",
+  "adapter.description": "Синхронизируйте файлы из сетевой папки Windows или совместимой системы.",
+  "adapter.setup": "Сетевая папка",
+  "adapter.instructions": "Введите UNC-путь к папке. Чтобы использовать текущую учётную запись Windows, оставьте поля учётных данных пустыми.",
+  "field.networkPath": "Путь к сетевой папке",
+  "field.username": "Имя пользователя",
+  "field.domain": "Домен Windows",
+  "field.password": "Пароль"
+}
