@@ -1,0 +1,10 @@
+{
+  "adapter.title": "مشاركة شبكة SMB",
+  "adapter.description": "زامن الملفات من مشاركة شبكة Windows أو مشاركة متوافقة.",
+  "adapter.setup": "مشاركة عبر الشبكة",
+  "adapter.instructions": "أدخل مسار مجلد UNC. اترك بيانات الاعتماد فارغة لاستخدام حساب Windows الحالي.",
+  "field.networkPath": "مسار مجلد الشبكة",
+  "field.username": "اسم المستخدم",
+  "field.domain": "مجال Windows",
+  "field.password": "كلمة المرور"
+}
