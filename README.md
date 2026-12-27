@@ -1,10 +1,26 @@
 # MirrorPulse SMB Adapter
 
+Included with MirrorPulse. Supports [MirrorPulse](https://github.com/mirrorpulse/MirrorPulse/blob/develop/README.md) on supported Windows 11 releases from 24H2, x64 and ARM64. Use a UNC path. Check existing Windows connections to the server before changing accounts.
+
+## Contribute a change
+
+Use PowerShell 7, Git and the exact .NET SDK in `global.json`. Allow network access for the pinned SDK and dependencies. Open pull requests against `develop` with test results and synthetic reproduction steps.
+
+```powershell
+git clone -b develop https://github.com/mirrorpulse/adapter-smb.git C:\smb
+Set-Location C:\smb
+pwsh ./eng/verify.ps1
+```
+
+[Release policy](docs/repository-policy.md) · [Support](https://github.com/mirrorpulse/adapter-smb/issues) · [Private reports](https://github.com/mirrorpulse/MirrorPulse/security/advisories/new) · [License](LICENSE)
+
+## Deployment
+
 Each deployment syncs one folder on an SMB share. Enter its UNC path in the MirrorPulse setup form. Use the current Windows account or supply a separate username and password.
 
 This is the official repository for the MirrorPulse SMB Adapter.
 
-The Worker consumes the fixed published SDK 1.0.0-preview.5 and negotiates protocol v2 over
+The Worker consumes the fixed published SDK 1.0.0 and negotiates protocol v2 over
 the current-user Named Pipe. Each enabled root has its own authorized UNC
 `networkPath`. Identical file names, cursors, streams, and stable operation IDs
 remain bound to their root. Disabled roots do not resolve paths, request
@@ -89,7 +105,7 @@ The release workflow runs eighteen actual SMB share/Worker cases on both native
 architectures and verifies production installation, Host-owned credentials,
 Named Pipe routing, CfSharp demand reads and conditional mutations using fixed
 MirrorPulse source `447e4b1cc981066f3c878287585cc3a38cac69cd`. It records both source
-commits, the exact published SDK 1.0.0-preview.5 source and the candidate package hash.
+commits, the exact published SDK 1.0.0 source and the candidate package hash.
 Official candidates must pass the product's fixed publisher trust; exported public
 keys authorize only disposable dry-run verification. Previously published v1
 assets remain available until a reviewed stable v2 release supersedes `latest`.
