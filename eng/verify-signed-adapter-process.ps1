@@ -10,6 +10,7 @@ $metadata = Get-Content -LiteralPath (Join-Path $assets 'provider-release.json')
 if ($LASTEXITCODE -ne 0) { throw 'Fixed SDK verification failed.' }
 & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'restore-sdk-conformance.ps1')
 if ($LASTEXITCODE -ne 0) { throw 'Fixed SDK conformance verification failed.' }
+$sdkPin = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'adapter-sdk.lock.json') -Raw | ConvertFrom-Json
 $packageRecord = @($metadata.files | Where-Object { $_.name.EndsWith('.mpadapter', [StringComparison]::Ordinal) })[0]
 $package = Join-Path $assets $packageRecord.name
 if ($packageRecord.length -gt 256MB) { throw 'The dual-RID package exceeds its size boundary.' }
@@ -43,7 +44,7 @@ try {
         $counts = $trx.TestRun.ResultSummary.Counters
         if ($counts.total -ne 1 -or $counts.executed -ne 1 -or $counts.passed -ne 1 -or $counts.notExecuted -ne 0) { throw 'The product profile must execute without skips.' }
         [ordered]@{ schemaVersion = 1; adapterSourceSha = $SourceSha; mirrorPulseSourceSha = $productSha;
-            runtime = $runtime; sdkVersion = '0.2.1'; sdkSourceSha = 'ce74cd358de148f148ce89ffc8478f6fe1920281';
+            runtime = $runtime; sdkVersion = $sdkPin.version; sdkSourceSha = $sdkPin.sourceSha;
             version = $metadata.version; packageSha256 = $packageRecord.sha256; packageLength = $packageRecord.length;
             smbConformanceCases = 19; productCases = 1; privateRuntimeVerified = $true;
             officialTrustVerified = [bool]$metadata.publish; published = $false
